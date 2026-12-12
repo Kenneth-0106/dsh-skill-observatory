@@ -1,0 +1,58 @@
+{
+  "name": "dsh-skill-observatory",
+  "version": "0.2.0",
+  "private": false,
+  "description": "Skill invocation observatory for the DSH web GUI: serves skill-usage statistics collected from ~/.dsh/sessions transcripts (multi-frame zstd) and renders them in a Sidebar tab. 技能使用观测面板：看清哪些技能在用、哪些闲置、哪里失败。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-skills",
+    "observability",
+    "skill-usage",
+    "sidebar",
+    "telemetry"
+  ],
+  "author": "Kenneth Cheung",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_GITHUB_USERNAME/dsh-skill-observatory.git"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/dsh-skill-observatory#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR_GITHUB_USERNAME/dsh-skill-observatory/issues"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "install.cmd",
+    "uninstall.cmd",
+    "README.md",
+    "LICENSE"
+  ]
+}

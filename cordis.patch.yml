@@ -1,0 +1,4 @@
+# dsh-skill-observatory bundle patch: inserts its host row into the web plugin roster.
+- insert:
+    - id: skill-observatory
+      name: dsh-skill-observatory
