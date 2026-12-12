@@ -40,11 +40,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_GITHUB_USERNAME/dsh-skill-observatory.git"
+    "url": "git+https://github.com/Kenneth-0106/dsh-skill-observatory.git"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_USERNAME/dsh-skill-observatory#readme",
+  "homepage": "https://github.com/Kenneth-0106/dsh-skill-observatory#readme",
   "bugs": {
-    "url": "https://github.com/YOUR_GITHUB_USERNAME/dsh-skill-observatory/issues"
+    "url": "https://github.com/Kenneth-0106/dsh-skill-observatory/issues"
   },
   "files": [
     "lib",
