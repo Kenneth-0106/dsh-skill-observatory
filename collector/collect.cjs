@@ -526,7 +526,7 @@ function collect() {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(result, null, 2), 'utf8');
   try {
-    fs.writeFileSync(OUT.replace(/skill_usage\.json$/, 'collect_stamp.json'),
+    fs.writeFileSync(path.join(path.dirname(OUT), 'collect_stamp.json'),
       JSON.stringify({ fingerprint, at: Date.now(), sessions: sessions.length }), 'utf8');
   } catch { /* 写指纹失败不影响主流程 */ }
   return result;
