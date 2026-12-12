@@ -39,6 +39,19 @@ const PACK = (() => {
       return { root: path.dirname(c), skills: d.skills || [] };
     } catch { /* 下一个 */ }
   }
+  // fallback：pack.json 不存在时扫描 DSH 技能目录（任何 DSH 用户都有，开源版用）
+  const skillsRoot = path.join(os.homedir(), '.dsh', 'skills');
+  try {
+    if (fs.existsSync(skillsRoot)) {
+      const found = fs.readdirSync(skillsRoot, { withFileTypes: true })
+        .filter((d) => d.isDirectory())
+        .map((d) => ({
+          name: d.name, category: 'unknown', install: 'user',
+          capability: 'unknown', domains: [], source: { type: 'unknown' },
+        }));
+      if (found.length) return { root: skillsRoot, skills: found };
+    }
+  } catch { /* 忽略 */ }
   return { root: path.join(HERE, '..'), skills: [] };
 })();
 const KNOWN_SKILLS = new Set(PACK.skills.map((s) => s.name));

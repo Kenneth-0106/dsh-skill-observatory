@@ -80,7 +80,18 @@ Agent 技能库越大越难管：
 DSH_SKILL_OBSERVATORY_COLLECTOR=/path/to/your/collector.js
 ```
 
-未配置时插件仍可加载，`/health` 会提示「采集器未配置」。
+未配置时用**插件内置**的 `collector/collect.cjs`（只依赖 `~/.dsh/sessions` 与 Node 内置模块），开箱即用。
+
+**无 `pack.json` 时的行为**（绝大多数用户）：
+
+| 面板 | 有无 pack.json |
+|---|---|
+| 概览 / 热力表 / 趋势 / 失败归因 | ✅ 都能用（纯会话统计） |
+| 健康度分级 | ⚠️ 需要 `pack.json` 台账；没有时显示 0（分级是你自己的规范体系，非通用） |
+| 从未调用 | ✅ 可用（扫 `~/.dsh/skills` 得到技能清单） |
+
+想启用健康度：把 `pack.json` 放到插件根目录，或用 `DSH_SKILL_OBSERVATORY_PACK=/path/to/pack.json`。
+
 
 ## 截图
 
